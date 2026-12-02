@@ -56,3 +56,77 @@ void nrf_write_register(uint8_t reg, uint8_t value)
 
     digitalWrite(NRF_CSN, HIGH);
 }
+
+void nrf_set_tx_mode(void)
+{
+    uint8_t config = nrf_read_register(NRF_REG_CONFIG);
+
+    config |= NRF_CONFIG_PWR_UP;
+    config &= ~NRF_CONFIG_PRIM_RX;
+
+    nrf_write_register(NRF_REG_CONFIG, config);
+}
+
+void nrf_set_rx_mode(void)
+{
+    uint8_t config = nrf_read_register(NRF_REG_CONFIG);
+
+    config |= NRF_CONFIG_PWR_UP;
+    config |= NRF_CONFIG_PRIM_RX;
+
+    nrf_write_register(NRF_REG_CONFIG, config);
+}
+
+void nrf_ce_enable(void)
+{
+    digitalWrite(NRF_CE, HIGH);
+}
+
+void nrf_ce_disable(void)
+{
+    digitalWrite(NRF_CE, LOW);
+}
+
+void nrf_power_up(void)
+{
+    uint8_t config = nrf_read_register(NRF_REG_CONFIG);
+
+    config |= NRF_CONFIG_PWR_UP;
+
+    nrf_write_register(NRF_REG_CONFIG, config);
+
+    delay(2);
+}
+
+void nrf_standby(void)
+{
+    nrf_ce_disable();
+}
+
+void nrf_start_rx(void)
+{
+    uint8_t config = nrf_read_register(NRF_REG_CONFIG);
+
+    config |= NRF_CONFIG_PWR_UP;
+    config |= NRF_CONFIG_PRIM_RX;
+
+    nrf_write_register(NRF_REG_CONFIG, config);
+    delay(2);
+
+    nrf_ce_enable();
+}
+
+void nrf_start_tx(void)
+{
+    uint8_t config = nrf_read_register(NRF_REG_CONFIG);
+
+    config |= NRF_CONFIG_PWR_UP;
+    config &= ~NRF_CONFIG_PRIM_RX;
+
+    nrf_write_register(NRF_REG_CONFIG, config);
+    delay(2);
+
+    nrf_ce_enable();
+    delayMicroseconds(15);
+    nrf_ce_disable();
+}

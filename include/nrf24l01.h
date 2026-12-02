@@ -3,11 +3,41 @@
 
 #include <Arduino.h>
 
-void nrf_init(void);
+// Register addresses
+#define NRF_REG_CONFIG      0x00
+#define NRF_REG_EN_AA       0x01
+#define NRF_REG_EN_RXADDR   0x02
+#define NRF_REG_SETUP_AW    0x03
+#define NRF_REG_SETUP_RETR  0x04
+#define NRF_REG_RF_CH       0x05
+#define NRF_REG_RF_SETUP    0x06
+#define NRF_REG_STATUS      0x07
+#define NRF_REG_RX_ADDR_PO  0x0A
+#define NRF_REG_TX_ADDR     0x10
+#define NRF_REG_FIFO_STATUS 0x17
 
+// CONFIG register bit masks
+#define NRF_CONFIG_EN_CRC (1<< 3)
+#define NRF_CONFIG_CRCP (1 << 2)
+#define NRF_CONFIG_PWR_UP (1 << 1)
+#define NRF_CONFIG_PRIM_RX (1 << 0)
+
+// Driver funstions
+void nrf_init(void);
 uint8_t spi_transfer_byte(uint8_t data);
 uint8_t nrf_read_status(void);
 uint8_t nrf_read_register(uint8_t reg);
 void nrf_write_register(uint8_t reg, uint8_t value);
 
-#endif 
+void nrf_set_tx_mode(void);
+void nrf_set_rx_mode(void);
+
+void nrf_ce_enable(void);
+void nrf_ce_disable(void);
+void nrf_power_up(void);
+void nrf_standby(void);
+void nrf_start_rx(void);
+void nrf_start_tx(void);
+
+
+#endif

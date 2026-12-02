@@ -1,0 +1,9 @@
+    Bit	Name	      Function
+7	Reserved	  Reserved
+6	MASK_RX_DR	  Mask RX data-ready interrupt
+5	MASK_TX_DS	  Mask TX data-sent interrupt
+4	MASK_MAX_RT	  Mask max-retry interrupt
+3	EN_CRC	      Enable CRC
+2	CRCO	      CRC length: 0 = 1 byte, 1 = 2 bytes
+1	PWR_UP	      0 = Power down, 1 = Power up
+0	PRIM_RX	      0 = TX mode, 1 = RX mode

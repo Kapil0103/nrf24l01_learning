@@ -23,10 +23,24 @@ void setup()
 
     nrf_write_register(0x05, 0x4C);
 
-    uint8_t channel = nrf_read_register(0x05);
+    uint8_t channel = nrf_read_register(NRF_REG_RF_CH);
 
     Serial.print("RF_CH: 0x");
     Serial.println(channel, HEX);
+
+    nrf_set_tx_mode();
+
+    uint8_t config = nrf_read_register(NRF_REG_CONFIG);
+
+    Serial.print("TX CONFIG: 0x");
+    Serial.println(config, HEX);
+
+    nrf_set_rx_mode();
+
+    config = nrf_read_register(NRF_REG_CONFIG);
+
+    Serial.print("RX CONFIG: 0x");
+    Serial.println(config, HEX);
 }
 
 void loop()
