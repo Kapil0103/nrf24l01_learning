@@ -41,6 +41,18 @@ void setup()
 
     Serial.print("RX CONFIG: 0x");
     Serial.println(config, HEX);
+
+    uint8_t payload[] = {'H', 'I'};
+
+    nrf_write_payload(payload, sizeof(payload));
+
+    Serial.print("Before FLUSH_TX: 0x");
+    Serial.println(nrf_read_register(NRF_REG_FIFO_STATUS), HEX);
+
+    nrf_flush_tx();
+
+    Serial.print("After FLUSH_TX: 0x");
+    Serial.println(nrf_read_register(NRF_REG_FIFO_STATUS), HEX);
 }
 
 void loop()

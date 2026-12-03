@@ -16,11 +16,20 @@
 #define NRF_REG_TX_ADDR     0x10
 #define NRF_REG_FIFO_STATUS 0x17
 
+// commands
+#define NRF_CMD_FLUSH_TX 0xE1
+#define NRF_CMD_FLUSH_RX 0xE2
+
 // CONFIG register bit masks
 #define NRF_CONFIG_EN_CRC (1<< 3)
 #define NRF_CONFIG_CRCP (1 << 2)
 #define NRF_CONFIG_PWR_UP (1 << 1)
 #define NRF_CONFIG_PRIM_RX (1 << 0)
+
+#define NRF_FIFO_TX_EMPTY (1 << 4)
+#define NRF_FIFO_TX_FULL  (1 << 5)
+#define NRF_FIFO_RX_EMPTY (1 << 0)
+#define NRF_FIFO_RX_FULL  (1 << 1)
 
 // Driver funstions
 void nrf_init(void);
@@ -38,6 +47,8 @@ void nrf_power_up(void);
 void nrf_standby(void);
 void nrf_start_rx(void);
 void nrf_start_tx(void);
-
+void nrf_write_payload(const uint8_t *data, uint8_t length);
+void nrf_flush_tx(void);
+void nrf_flush_rx(void);
 
 #endif

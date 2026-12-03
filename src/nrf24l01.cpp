@@ -130,3 +130,32 @@ void nrf_start_tx(void)
     delayMicroseconds(15);
     nrf_ce_disable();
 }
+
+void nrf_write_payload(const uint8_t *data, uint8_t length)
+{
+    digitalWrite(NRF_CSN, LOW);
+
+    spi_transfer_byte(0xA0);
+
+    for (uint8_t i = 0; i < length; i++)
+    {
+        spi_transfer_byte(data[i]);
+    }
+
+    digitalWrite(NRF_CSN, HIGH);
+}
+
+void nrf_flush_tx(void)
+{
+    digitalWrite(NRF_CSN, LOW);
+    spi_transfer_byte(NRF_CMD_FLUSH_TX);
+    digitalWrite(NRF_CSN, HIGH);
+}
+
+void nrf_flush_rx(void)
+{
+    digitalWrite(NRF_CSN, LOW);
+    spi_transfer_byte(NRF_CMD_FLUSH_RX);
+    digitalWrite(NRF_CSN, HIGH);
+}
+
