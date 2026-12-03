@@ -3,8 +3,8 @@
 #include <SPI.h>
 #include "nrf24l01.h"
 
-#define NRF_CSN D2
-#define NRF_CE D3
+
+
 
 void nrf_init(void)
 {
@@ -15,6 +15,10 @@ void nrf_init(void)
 
     pinMode(NRF_CE, OUTPUT);
     digitalWrite(NRF_CE, LOW);
+
+    pinMode(NRF_IRQ, INPUT_PULLUP);
+
+    attachInterrupt(digitalPinToInterrupt(NRF_IRQ), nrf_irq_handler, FALLING);
 }
 
 uint8_t spi_transfer_byte(uint8_t data)
@@ -159,3 +163,13 @@ void nrf_flush_rx(void)
     digitalWrite(NRF_CSN, HIGH);
 }
 
+void nrf_clear_status_flags(uint8_t flags)
+{
+    nrf_write_register(NRF_REG_STATUS, flags);
+}
+
+volatile bool nrf_irq_fired = false;
+void nrf_irq_handler(void)
+{
+    nrf_irq_fired = true;
+}

@@ -11,7 +11,6 @@
 
 Here is the correct FIFO_STATUS bit layout from the datasheet:
 FIFO_STATUS register – Address 0x17
-FIFO_STATUS register – Address 0x17
 The correct layout is:
 Bit	Name
 7	Reserved
@@ -21,3 +20,18 @@ Bit	Name
 3:2	Reserved
 1	RX_FULL
 0	RX_EMPTY
+
+STATUS register
+6   RX_DR  receive-data event
+5 TX_DS    Transmission successful
+4 MAX_RT   maximum-retry event
+
+XIAO pin	nRF24L01+ pin	Purpose
+D8	SCK	SPI Clock
+D9	MISO	SPI MISO
+D10	MOSI	SPI MOSI
+D2	CSN	Chip select
+D3	CE	Chip enable
+D4	IRQ	Interrupt (for later)
+3V3	VCC	Power
+GND	GND	Ground

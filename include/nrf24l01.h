@@ -3,6 +3,10 @@
 
 #include <Arduino.h>
 
+#define NRF_CSN D2
+#define NRF_CE D3
+#define NRF_IRQ D4
+
 // Register addresses
 #define NRF_REG_CONFIG      0x00
 #define NRF_REG_EN_AA       0x01
@@ -50,5 +54,8 @@ void nrf_start_tx(void);
 void nrf_write_payload(const uint8_t *data, uint8_t length);
 void nrf_flush_tx(void);
 void nrf_flush_rx(void);
+void nrf_clear_status_flags(uint8_t flags);
+extern volatile bool nrf_irq_fired;
+void nrf_irq_handler(void);
 
 #endif

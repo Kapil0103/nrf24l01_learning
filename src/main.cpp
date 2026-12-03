@@ -16,10 +16,10 @@ void setup()
 
     nrf_init();
 
-    uint8_t status = nrf_read_status();
+    uint8_t status1 = nrf_read_status();
 
     Serial.print("STATUS: 0x");
-    Serial.println(status, HEX);
+    Serial.println(status1, HEX);
 
     nrf_write_register(0x05, 0x4C);
 
@@ -53,8 +53,23 @@ void setup()
 
     Serial.print("After FLUSH_TX: 0x");
     Serial.println(nrf_read_register(NRF_REG_FIFO_STATUS), HEX);
+
+    nrf_clear_status_flags((1 << 6) | (1 << 5) | (1 << 4));
+
+    uint8_t status = nrf_read_register(NRF_REG_STATUS);
+
+    Serial.print("STATUS after clearing: 0x");
+    Serial.println(status, HEX);
+
+    Serial.print("IRQ pin state: ");
+    Serial.println(digitalRead(NRF_IRQ));
 }
 
 void loop()
 {
+    if (nrf_irq_fired)
+    {
+        nrf_irq_fired = false;
+        Serial.println("NRF24L01 INTERRUPT DETECTED!");
+    }
 }
